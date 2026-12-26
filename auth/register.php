@@ -71,11 +71,9 @@ require_once '../partials/header.php';
 
     .auth-brandbar img {
         height: 44px;
-        width: 44px;
+        width: auto;
+        max-width: 160px;
         object-fit: contain;
-        background: #ffffff;
-        border-radius: 10px;
-        padding: 3px;
     }
 
     .auth-brandbar .brand-title { font-weight: 700; font-size: 0.95rem; }

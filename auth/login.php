@@ -107,12 +107,10 @@ require_once '../partials/header.php';
     }
 
     .auth-brand-pane .brand-row img {
-        height: 56px;
-        width: 56px;
+        height: 54px;
+        width: auto;
+        max-width: 200px;
         object-fit: contain;
-        background: #ffffff;
-        border-radius: 12px;
-        padding: 4px;
     }
 
     .auth-brand-pane h1 {

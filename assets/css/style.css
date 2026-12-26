@@ -11,6 +11,8 @@
    ========================================================================== */
 
 :root {
+    color-scheme: light;
+
     /* Brand — green / dark green */
     --green-900: #0f2e1d;
     --green-800: #1b4332;
@@ -49,6 +51,8 @@
 }
 
 [data-theme="dark"] {
+    color-scheme: dark;
+
     --sfims-bg: #0a140e;
     --sfims-card-bg: #121f17;
     --sfims-surface: #121f17;
@@ -143,12 +147,10 @@ a:hover { color: var(--green-600); }
 }
 
 .sidebar-brand .brand-logo {
-    height: 40px;
-    width: 40px;
+    height: 44px;
+    width: auto;
+    max-width: 180px;
     object-fit: contain;
-    border-radius: 8px;
-    background: #ffffff;
-    padding: 3px;
     flex-shrink: 0;
 }
 
@@ -243,6 +245,7 @@ a:hover { color: var(--green-600); }
 body.sidebar-collapsed .sidebar { width: var(--sidebar-collapsed-width); }
 
 body.sidebar-collapsed .sidebar-brand { justify-content: center; padding: 20px 8px; }
+body.sidebar-collapsed .brand-logo { height: 36px; max-width: 64px; }
 body.sidebar-collapsed .brand-text { display: none; }
 body.sidebar-collapsed .sidebar-section { text-align: center; padding: 14px 0 6px; font-size: 0.6rem; letter-spacing: 0; }
 body.sidebar-collapsed .sidebar-section span { display: none; }
@@ -663,7 +666,7 @@ body.sidebar-open .sidebar-backdrop { display: block; }
     color: var(--sfims-text);
 }
 
-.form-control::placeholder { color: var(--sfims-muted); opacity: 0.7; }
+.form-control::placeholder { color: var(--sfims-muted); opacity: 0.85; }
 
 .form-label {
     font-weight: 600;
@@ -777,6 +780,12 @@ body.sidebar-open .sidebar-backdrop { display: block; }
     color: var(--sfims-text);
 }
 
+/* Flash toast — explicit surface in both themes */
+.toast {
+    background: var(--sfims-card-bg);
+    border: 1px solid var(--sfims-border);
+}
+
 .nav-tabs { border-color: var(--sfims-border); }
 .nav-tabs .nav-link { color: var(--sfims-muted); border: none; font-weight: 600; }
 .nav-tabs .nav-link:hover { color: var(--sfims-accent); }
@@ -828,27 +837,128 @@ body.sidebar-open .sidebar-backdrop { display: block; }
 [data-theme="dark"] .btn.bg-white,
 [data-theme="dark"] .btn.bg-light { color: var(--sfims-text); }
 
-/* Select2 compatibility */
+/* ==========================================================================
+   9b. Select2 — full theme alignment (light + dark)
+   The select2-bootstrap-5 theme hardcodes #212529 text, #fff surfaces and
+   #0d6efd blue highlights; every value below re-points it at the tokens.
+   ========================================================================== */
+
 .select2-container .select2-selection--single,
 .select2-container--bootstrap-5 .select2-selection {
     background-color: var(--sfims-input-bg) !important;
     border-color: var(--sfims-border) !important;
     border-radius: var(--radius-sm) !important;
-    height: 38px;
-    color: var(--sfims-text);
+    color: var(--sfims-text) !important;
+    font-family: inherit;
+    font-size: inherit;
 }
+
+.select2-container .select2-selection--single { height: 38px; }
 
 .select2-container--bootstrap-5 .select2-selection--single .select2-selection__rendered {
     color: var(--sfims-text) !important;
     line-height: 36px !important;
+    font-size: inherit;
 }
 
+.select2-container--bootstrap-5 .select2-selection--single .select2-selection__placeholder {
+    color: var(--sfims-muted) !important;
+}
+
+.select2-container--bootstrap-5.select2-container--focus .select2-selection,
+.select2-container--bootstrap-5.select2-container--open .select2-selection {
+    border-color: var(--green-600) !important;
+    box-shadow: 0 0 0 0.2rem rgba(45, 106, 79, 0.25) !important;
+}
+
+.select2-container--bootstrap-5.select2-container--disabled .select2-selection {
+    background-color: var(--sfims-hover) !important;
+    border-color: var(--sfims-border) !important;
+    color: var(--sfims-muted) !important;
+}
+
+/* Multi-select chips */
+.select2-container--bootstrap-5 .select2-selection--multiple .select2-selection__choice {
+    background-color: var(--green-050) !important;
+    border-color: var(--green-100) !important;
+    color: var(--green-800) !important;
+    border-radius: var(--radius-sm) !important;
+    font-weight: 500;
+}
+
+[data-theme="dark"] .select2-container--bootstrap-5 .select2-selection--multiple .select2-selection__choice {
+    background-color: rgba(116, 198, 157, 0.14) !important;
+    border-color: rgba(116, 198, 157, 0.35) !important;
+    color: #a7d7bd !important;
+}
+
+[data-theme="dark"] .select2-container--bootstrap-5 .select2-selection .select2-selection__clear {
+    filter: invert(0.8) opacity(0.75);
+}
+
+[data-theme="dark"] .select2-container--bootstrap-5 .select2-selection--single {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23a7d7bd' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e") !important;
+}
+
+/* Dropdown panel */
 .select2-dropdown {
     background-color: var(--sfims-card-bg) !important;
     border-color: var(--sfims-border) !important;
+    color: var(--sfims-text) !important;
+    font-family: inherit;
+    font-size: inherit;
+    box-shadow: var(--shadow-md);
 }
 
-.select2-container--bootstrap-5 .select2-results__option--highlighted { background-color: var(--green-700) !important; }
+.select2-container--bootstrap-5 .select2-dropdown .select2-search .select2-search__field {
+    background-color: var(--sfims-input-bg) !important;
+    border-color: var(--sfims-border) !important;
+    color: var(--sfims-text) !important;
+    font-family: inherit;
+    font-size: inherit;
+}
+
+.select2-container--bootstrap-5 .select2-dropdown .select2-results__option {
+    color: var(--sfims-text) !important;
+    font-size: inherit;
+}
+
+.select2-container--bootstrap-5 .select2-dropdown .select2-results__option:hover {
+    background-color: var(--sfims-hover) !important;
+    color: var(--sfims-text) !important;
+}
+
+.select2-container--bootstrap-5 .select2-dropdown .select2-results__option.select2-results__option--highlighted,
+.select2-container--bootstrap-5 .select2-dropdown .select2-results__option[aria-selected="true"].select2-results__option--highlighted {
+    background-color: var(--green-700) !important;
+    color: #ffffff !important;
+}
+
+.select2-container--bootstrap-5 .select2-dropdown .select2-results__option.select2-results__option--selected,
+.select2-container--bootstrap-5 .select2-dropdown .select2-results__option[aria-selected="true"]:not(.select2-results__option--highlighted) {
+    background-color: var(--green-050) !important;
+    color: var(--green-800) !important;
+}
+
+[data-theme="dark"] .select2-container--bootstrap-5 .select2-dropdown .select2-results__option.select2-results__option--selected,
+[data-theme="dark"] .select2-container--bootstrap-5 .select2-dropdown .select2-results__option[aria-selected="true"]:not(.select2-results__option--highlighted) {
+    background-color: rgba(116, 198, 157, 0.14) !important;
+    color: #a7d7bd !important;
+}
+
+.select2-container--bootstrap-5 .select2-dropdown .select2-results__option.select2-results__message,
+.select2-container--bootstrap-5 .select2-dropdown .select2-results__option[role="group"] .select2-results__group,
+.select2-container--bootstrap-5 .select2-dropdown .select2-results__option.select2-results__option--disabled {
+    color: var(--sfims-muted) !important;
+}
+
+/* Native select options (non-select2 selects) */
+select option {
+    background-color: var(--sfims-input-bg);
+    color: var(--sfims-text);
+    font-family: inherit;
+    font-size: inherit;
+}
 
 /* ==========================================================================
    10. Header Clock & Misc

@@ -20,7 +20,7 @@
     <link href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="shortcut icon" href="<?php echo BASE_URL; ?>assets/img/plmunicon.jpg" type="image/jpg">
-    <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/css/style.css?v=2">
+    <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/css/style.css?v=3">
 </head>
 <body>
 <?php if (is_logged_in()): ?>
