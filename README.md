@@ -1,4 +1,16 @@
-# SFIMS — Supply and Facilities Inventory Management System
+<div align="center">
+  <img src="assets/img/readme-banner.png" alt="Pamantasan ng Lungsod ng Muntinlupa" width="360">
+  <h1>SFIMS</h1>
+  <p>Supply and Facilities Inventory Management System<br>
+     Pamantasan ng Lungsod ng Muntinlupa &middot; Supply and Property Management Office</p>
+  <p>
+    <img src="https://img.shields.io/badge/version-2.5-2d6a4f" alt="Version 2.5">
+    <img src="https://img.shields.io/badge/PHP-7.4%2B%20%7C%208.x-777bb4" alt="PHP 7.4+ / 8.x">
+    <img src="https://img.shields.io/badge/license-GPL--3.0--or--Apache--2.0-2d6a4f" alt="License: GPL-3.0 or Apache-2.0">
+  </p>
+</div>
+
+---
 
 Web-based inventory system for Pamantasan ng Lungsod ng Muntinlupa (PLMun), used by the
 Supply and Property Management Office (SPMO) to track consumable supplies and
@@ -36,6 +48,8 @@ SFIMS/
 ├── index.php              # Entry point: routes to dashboard or login
 ├── dashboard.php          # Role-aware summary statistics
 ├── credits.php            # About / team page
+├── LICENSE                # GNU General Public License v3.0
+├── LICENSE.APACHE         # Apache License 2.0
 │
 ├── config/                # app.php (helpers, session, CSRF), database.php (PDO singleton)
 ├── partials/              # Shared header (shell, sidebar, topbar) and footer
@@ -81,3 +95,19 @@ SFIMS/
 - `docs/setup_guide.md` — XAMPP setup walkthrough
 - `docs/user_manual.md` — day-to-day operating guide
 - `docs/CREDITS_GUIDE.md` — credits page content guide
+
+## License
+
+Copyright (C) 2025–2026 Pamantasan ng Lungsod ng Muntinlupa — Supply and Property Management Office.
+
+This project is dual-licensed; you may use, modify, and redistribute it under the terms of
+either license, at your option:
+
+- **GNU General Public License v3.0** — see [`LICENSE`](LICENSE). Copyleft: derivative works
+  must remain free software under the same license.
+- **Apache License 2.0** — see [`LICENSE.APACHE`](LICENSE.APACHE). Permissive: permits
+  inclusion in proprietary works, with an explicit patent grant and notice requirements.
+
+Unless required by applicable law or agreed to in writing, the software is distributed on an
+"AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND. See the chosen license file for
+the specific language governing permissions and limitations.

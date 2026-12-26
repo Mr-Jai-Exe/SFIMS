@@ -1007,6 +1007,18 @@ select option {
 
 [data-theme="dark"] .avatar-initials { background: var(--green-700); }
 
+/* Team member photo avatar (About page) — falls back to initials when missing */
+.team-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+    border: 2px solid var(--sfims-border);
+    background: var(--sfims-hover);
+    flex-shrink: 0;
+}
+
 /* Notification feed rows */
 .notif-item { border-bottom: 1px solid var(--sfims-border); }
 .notif-item:last-child { border-bottom: 0; }

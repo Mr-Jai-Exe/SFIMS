@@ -7,6 +7,31 @@ require_once 'config/app.php';
 
 $page_title = 'About';
 require_once 'partials/header.php';
+
+/**
+ * Development team. 'photo' points at a square-ish portrait under assets/img;
+ * when the file is absent the member falls back to their initials avatar.
+ */
+$team = [
+    [
+        'name'     => 'Jaifi Niel D. Abuan',
+        'role'     => 'Project Manager &amp; Lead Developer',
+        'initials' => 'J',
+        'photo'    => 'assets/img/team/jnplmun.jpg',
+    ],
+    [
+        'name'     => 'Benjamin Arado',
+        'role'     => 'Frontend Developer',
+        'initials' => 'B',
+        'photo'    => 'assets/img/team/aradoplmun.jpg',
+    ],
+    [
+        'name'     => 'Allysa Mae Lopena',
+        'role'     => 'Documentation &amp; Quality Assurance',
+        'initials' => 'A',
+        'photo'    => 'assets/img/team/lopenaplmun.jpg',
+    ],
+];
 ?>
 
 <?php if (!is_logged_in()): ?>
@@ -66,27 +91,21 @@ require_once 'partials/header.php';
         <div class="card mb-4">
             <div class="card-header">Development Team</div>
             <ul class="list-group list-group-flush">
-                <li class="list-group-item d-flex align-items-center gap-3 py-3">
-                    <span class="avatar-initials">J</span>
-                    <div>
-                        <div class="fw-semibold">Jaifi Niel D. Abuan</div>
-                        <div class="small text-muted">Project Manager &amp; Lead Developer</div>
-                    </div>
-                </li>
-                <li class="list-group-item d-flex align-items-center gap-3 py-3">
-                    <span class="avatar-initials">B</span>
-                    <div>
-                        <div class="fw-semibold">Benjamin Arado</div>
-                        <div class="small text-muted">Frontend Developer</div>
-                    </div>
-                </li>
-                <li class="list-group-item d-flex align-items-center gap-3 py-3">
-                    <span class="avatar-initials">A</span>
-                    <div>
-                        <div class="fw-semibold">Allysa Mae Lopena</div>
-                        <div class="small text-muted">Documentation &amp; Quality Assurance</div>
-                    </div>
-                </li>
+                <?php foreach ($team as $member): $photo = $member['photo']; ?>
+                    <li class="list-group-item d-flex align-items-center gap-3 py-3">
+                        <?php if ($photo && is_file(__DIR__ . '/' . $photo)): ?>
+                            <img src="<?php echo BASE_URL . $photo; ?>"
+                                 alt="<?php echo strip_tags($member['name']); ?>"
+                                 class="team-avatar" loading="lazy">
+                        <?php else: ?>
+                            <span class="avatar-initials"><?php echo $member['initials']; ?></span>
+                        <?php endif; ?>
+                        <div>
+                            <div class="fw-semibold"><?php echo $member['name']; ?></div>
+                            <div class="small text-muted"><?php echo $member['role']; ?></div>
+                        </div>
+                    </li>
+                <?php endforeach; ?>
             </ul>
         </div>
 
